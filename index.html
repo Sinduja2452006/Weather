@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delhi Weather - UI Assessment</title>
+    <style>
+     
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial; 
+            background: #f0f0f0; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin: 20px 0; 
+            color: #333; 
+        }
+        .search-box { 
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px; 
+            text-align: center; 
+        }
+        input { 
+            padding: 10px; 
+            width: 250px;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 20px; 
+            background: #007bff; 
+            color: white;
+            border: none; 
+            cursor: pointer; 
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .weather {
+            background: white; 
+            padding: 20px; 
+            border: 1px solid #ddd;
+            display: none; 
+        }
+        .temp { 
+            font-size: 2.5em;
+            text-align: center;
+            color: #007bff; 
+            margin: 20px 0; 
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .loading { 
+            text-align: center;
+            color: #666; 
+            padding: 40px;
+            display: none;
+            background: white;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Delhi Weather Dashboard</h1>
+        
+        <div class="search-box">
+            <input type="text" id="city" placeholder="Delhi Weather Data" value="Delhi">
+            <button onclick="showDelhiWeather()">Get Delhi Weather</button>
+        </div>
+
+        <div id="loading" class="loading">Loading Delhi Excel data...</div>
+        
+        <div id="weather" class="weather">
+            <div class="temp">Delhi Weather Summary</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>DateTime</th>
+                        <th>Condition</th>
+                        <th>Temperature</th>
+                        <th>Humidity</th>
+                        <th>Pressure</th>
+                    </tr>
+                </thead>
+                <tbody id="weatherData">
+                
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+       
+        const delhiData = [
+            ["19961101-11:00", "Smoke", "30", "27", "1010"],
+            ["19961101-12:00", "Smoke", "28", "32", "-9999"],
+            ["19961101-13:00", "Clear", "31", "25", "1012"],
+            ["19961101-14:00", "Haze", "33", "22", "1011"],
+            ["19961101-15:00", "Smoke", "32", "24", "1010"]
+        ];
+
+        function showDelhiWeather() {
+            console.log("Delhi Excel data loaded!");
+            
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('weather').style.display = 'none';
+            
+            setTimeout(() => {
+                const tbody = document.getElementById('weatherData');
+                tbody.innerHTML = delhiData.map(row => `
+                    <tr>
+                        <td>${row[0]}</td>        <!-- DateTime -->
+                        <td>${row[1]}</td>        <!-- Condition -->
+                        <td style="font-weight: bold;">${row[2]}°C</td>  <!-- Temperature -->
+                        <td>${row[3]}%</td>       <!-- Humidity -->
+                        <td>${row[4]} hPa</td>    <!-- Pressure -->
+                    </tr>
+                `).join('');
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('weather').style.display = 'block';
+            }, 1000);
+        }
+
+        document.getElementById('city').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                showDelhiWeather();
+            }
+        });
+    </script>
+</body>
+</html>
